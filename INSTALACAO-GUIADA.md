@@ -25,6 +25,12 @@
 > os comandos** (não peça pra ele abrir terminal). Como o wizard é interativo, você usa
 > o modo `--config`: coleta as respostas no chat, grava um JSON e roda o wizard com ele.
 
+> ⚡ **RITMO ENXUTO: o objetivo é o aluno ver o kit funcionando no onboard.** Pergunte só o
+> que só ele sabe. O que dá pra derivar do que ele já disse, **você** monta e ele só
+> confirma. O que tem padrão (fuso, país, horários) não se pergunta. Recurso opcional
+> (modo automático, qualificação, áudio, Instagram, Calendar) **não entra na instalação**:
+> fica na seção "Depois do onboard", no fim deste arquivo. Não explique o que ele não pediu.
+
 ---
 
 ## Como apresentar: é o Setup ZX LAB
@@ -42,27 +48,27 @@ logo abaixo o mapa das etapas:
 | # | Etapa | O que acontece | Tempo |
 |---|---|---|---|
 | 1 | Boas-vindas e pré-requisitos | confere Node, Docker e Python | 2 min |
-| 2 | Seu negócio | agência ou outro B2B, e a sua identidade | 3 min |
-| 3 | Briefing do nicho | só B2B: cliente ideal, dores e objeções | 15 a 20 min |
-| 4 | Recursos opcionais | modo automático, qualificação e áudio | 3 min |
-| 5 | Contas e credenciais | Apify, chave do WhatsApp e horários | 5 min |
+| 2 | Seu negócio | agência ou outro B2B, e uma frase sobre o que você faz | 3 min |
+| 3 | Briefing do nicho | só B2B: só o essencial (oferta, cliente ideal, decisor e uma dor) | 5 a 8 min |
+| 4 | Recursos opcionais | pulada: ficam pra depois do onboard | 0 min |
+| 5 | Contas e credenciais | Apify (o resto tem padrão) | 2 min |
 | 6 | Instalação | gera os arquivos e instala as dependências | 3 a 5 min |
-| 7 | Conexões | WhatsApp (QR), Instagram, Calendar e primeiro lote | cerca de 10 min |
+| 7 | Conexões e primeiro resultado | WhatsApp (QR), primeiro lote e a primeira mensagem aprovada | 10 a 15 min |
 | 8 | Teste final | confere se ficou tudo de pé | 1 min |
 
-Diga o tempo total em uma frase: a conversa das etapas 1 a 6 leva de 10 a 20 minutos na
-agência (no B2B soma o briefing), e a etapa 7 é à parte, de 10 a 15 minutos. Se faltar
+Diga o tempo total em uma frase: a conversa das etapas 1 a 6 leva uns 10 minutos na
+agência (no B2B soma de 5 a 8 do briefing essencial), e a etapa 7 é à parte, de 10 a 15
+minutos, e termina com a primeira mensagem aprovada no CRM. Se faltar
 instalar Docker, Node ou Python, conte mais tempo (o Docker no Windows pode pedir
 reinício); avise antes, pra ele não achar que travou.
 
 **Em toda etapa, siga sempre o mesmo ritmo:**
 
 1. Cabeçalho de uma linha: `━━ ZX LAB · ZX Control 7 · Setup 17 · Etapa N de 8 — Nome da etapa ━━`
-2. Em uma frase, o que vai acontecer nessa etapa.
-3. Conduza: **uma pergunta ou uma ação por vez**.
-4. Feche com `✅ Etapa N concluída` e anuncie a próxima. Não avance sem fechar a
-   anterior. Se uma etapa não se aplica (ex.: briefing na agência), diga "Etapa 3 de 8:
-   não se aplica à agência, pulando" e siga.
+2. Conduza: **uma pergunta ou uma ação por vez**, sem explicar o que ele não perguntou.
+3. Feche com uma linha `✅ Etapa N concluída` e siga. Não avance sem fechar a anterior.
+   Se uma etapa não se aplica (ex.: briefing na agência), uma linha: "Etapa 3 de 8: não se
+   aplica à agência, pulando".
 
 ## Retomar de onde parou
 
@@ -122,20 +128,32 @@ Explique a diferença em uma frase cada, se ele tiver dúvida:
 
 Grave em `BUSINESS_TYPE`: `"agencia"` ou `"b2b"`.
 
-### 2.2 Identidade (os dois caminhos)
+### 2.2 Identidade: três perguntas, o resto você monta
 
-Dê o exemplo do caminho escolhido.
+Pergunte **só estas três**, uma de cada vez:
 
 | Campo | Pergunta | Exemplo agência | Exemplo B2B |
 |---|---|---|---|
 | `AGENT_NAME` | Seu primeiro nome (é como você assina a mensagem) | Lucas | Renata |
 | `ICP_NICHE` | Que nicho você vai prospectar e onde? | clínicas de estética em Vitória-ES | distribuidoras e pequenas indústrias do ES |
-| `AGENT_POSITIONING` | Seu posicionamento em uma frase curta | estrategista de growth para clínicas de estética | contadora consultiva pra empresas do Lucro Presumido |
-| `AGENT_NUCLEAR_PHRASE` | Uma frase que resume sua visão (o "princípio nuclear") | Post bonito não enche agenda. Processo enche. | Imposto se planeja antes, não se descobre depois. |
-| `AGENT_WHAT_IS_NOT` | O que você NÃO é (separado por vírgula) | social media, videomaker | despachante de guia, escritório de volume |
-| `AGENT_WHAT_IS` | O que você É (separado por vírgula) | estrategista de aquisição, integrador de marketing | planejamento tributário, gestão financeira |
+| a frase dele | Em uma ou duas frases: o que você faz e pra quem? | "Sou estrategista de growth e ajudo clínicas de estética a encher a agenda com processo, não só com post bonito." | "Sou contadora e ajudo empresas do Lucro Presumido a planejar imposto em vez de descobrir depois." |
 
 `AGENT_SLUG` não precisa perguntar: o wizard deriva do nome.
+
+### 2.3 Os outros quatro campos: você propõe, ele confirma
+
+A partir da frase dele (e só dela), **você monta**:
+
+| Campo | Como montar |
+|---|---|
+| `AGENT_POSITIONING` | uma frase curta no formato "papel para público", com as palavras dele |
+| `AGENT_NUCLEAR_PHRASE` | uma frase curta que repete a ideia central que ele mesmo disse (no exemplo da agência: "Post bonito não enche agenda. Processo enche."). Nada de número, promessa ou caso que ele não falou |
+| `AGENT_WHAT_IS` | 2 ou 3 termos tirados da descrição dele |
+| `AGENT_WHAT_IS_NOT` | 2 papéis vizinhos que o cliente costuma confundir com o dele (ex.: social media, videomaker). É proposta, não fato: ele corrige |
+
+Mostre os quatro numa lista curta e pergunte **uma vez**: "Ficou certo? Tira ou troca
+alguma coisa?". Aplique o que ele pedir e siga, **sem nova rodada** a não ser que ele
+peça. Grave o que ele confirmou nos campos do `config.json`.
 
 ## Etapa 3 — Briefing do nicho (só B2B)
 
@@ -143,7 +161,7 @@ Dê o exemplo do caminho escolhido.
 
 É daqui que sai tudo o que o agente sabe sobre o nicho: dores, sinais, objeções,
 perguntas. Na agência isso já vem validado; no B2B **vem só do que a pessoa te
-contar**. Reserve de 15 a 20 minutos e conduza como uma conversa, não como formulário.
+contar**. No onboard faça **só o briefing essencial** (5 a 8 minutos, abaixo), conduzindo como uma conversa, não como formulário. O resto vira o "completar depois" no fim deste arquivo.
 
 ### Regras do briefing (leia antes de começar)
 
@@ -162,7 +180,20 @@ contar**. Reserve de 15 a 20 minutos e conduza como uma conversa, não como form
 6. **Antes de gravar, mostre o resumo** do briefing em tópicos e peça pra ela
    corrigir. Só depois escreva o `config.json`.
 
-### Roteiro
+### O que perguntar agora (só os 4 campos obrigatórios e uma dor)
+
+| Campo | Pergunta |
+|---|---|
+| `B2B_OFFER` | O que você vende, em uma frase? |
+| `B2B_TARGET_CATEGORIES` | Que tipo de empresa é seu melhor cliente? Traduza pra categoria do Google Maps (vírgula) |
+| `B2B_DECISOR` | Quem assina a decisão? |
+| `B2B_PAINS` | **Uma** dor: nome, como o cliente fala, sinal público (se der pra perceber de fora) e o que custa. Os mesmos 4 itens do Bloco C abaixo |
+
+Mostre o resumo, peça pra corrigir e grave. **Não pergunte o resto agora**: o que não for
+respondido aparece como lacuna na skill e o agente não inventa nada. Deixe o roteiro
+completo abaixo pro "completar depois".
+
+### Roteiro completo (usar só na hora de completar o briefing, depois do onboard)
 
 **Bloco A. Oferta**
 
@@ -238,40 +269,13 @@ Os campos obrigatórios continuam sendo `B2B_OFFER`, `B2B_TARGET_CATEGORIES`,
 como lacuna no fim da instalação e na própria skill. Depois do wizard, mostre as
 lacunas pra pessoa e diga que ela pode completar depois (`docs/personalizando-skill.md`).
 
-## Etapa 4 — Recursos opcionais
+## Etapa 4 — Recursos opcionais (ficam pra depois)
 
-Apresente os três juntos, nessa ordem — o segundo e o terceiro só fazem sentido
-depois que ele entender o primeiro.
-
-**1. Modo automático.** Explique em duas frases: existe um modo em que o próprio
-BDR continua a conversa depois que o lead responde, e agenda a call sozinho. Antes de
-responder ele espera 9 segundos, porque lead costuma emendar várias mensagens: ele lê
-todas juntas e responde uma vez só. Vem **desligado por padrão**; o aluno liga
-quando quiser, depois, na aba **Prospecção Fria** do CRM (não é algo que se configura
-aqui no wizard). Precisa do Claude Code CLI instalado à parte do app Desktop. Detalhes
-em `docs/modo-automatico.md`, exemplos de conversa em `docs/simulacoes-atendimento.md`.
-
-Duas coisas dá pra deixar pré-configuradas agora, pra já valerem quando ele ligar:
-
-**2. Qualificar antes de agendar** (só faz efeito dentro do modo automático).
-Pergunte: "Quando você ligar o modo automático, quer que o BDR só marque call
-depois de saber o faturamento do negócio e se está falando com quem decide? Assim
-você não gasta call com lead pequeno demais ou com quem não decide. Dá pra ligar ou
-desligar depois no CRM, dentro do card do modo automático." Se sim, grave
-`"QUALIFY_BEFORE_BOOKING": true` e pergunte o mínimo: "Abaixo de que faturamento
-não vale a call pra você?". Grave o texto como ele falou em `QUALIFY_MIN_REVENUE`
-(ex.: `"1 milhão por ano"`, `"80 mil por mês"`); o wizard converte. Sem mínimo,
-deixe vazio. Não sugira um valor: o mínimo é dele.
-
-**3. Áudio dos leads** (funciona com ou sem o modo automático). Pergunte: "Lead
-responde muito por áudio. Quer que o kit transcreva os áudios aqui no seu
-computador, pra você ler no CRM? São uns 500 MB de download no primeiro uso. Se
-mais tarde ligar o modo automático, ele também pode responder a partir do áudio."
-Se sim, grave `"TRANSCRIBE_AUDIO": true` (o wizard instala o faster-whisper).
-Opcional: `WHISPER_MODEL` (`small` é o padrão; `medium` transcreve melhor e é mais
-lento). Depois do wizard, rode
-`python scripts/transcribe-audio.py --warmup --model small` pra baixar o modelo.
-Detalhes em `docs/transcricao-audio.md`.
+Esta etapa **não é feita na instalação**. Diga numa linha "Etapa 4 de 8: os recursos
+opcionais ficam pra depois do onboard, pulando" e vá pra Etapa 5. Não apresente, não
+explique, não pergunte. No `config.json` **não escreva** `QUALIFY_BEFORE_BOOKING`,
+`QUALIFY_MIN_REVENUE` nem `TRANSCRIBE_AUDIO`: o kit sobe com o modo automático desligado.
+Se o aluno perguntar, responda em uma frase e aponte a seção **"Depois do onboard"**.
 
 ## Etapa 5 — Contas e credenciais
 
@@ -283,8 +287,8 @@ Peça **uma de cada vez**, dizendo onde pegar:
 | `APIFY_TOKEN` | Console da Apify → Settings → API & Integrations (em algumas contas aparece só como Integrations) → token pessoal (começa com `apify_api_`). É secreto: não repita em voz alta nem cole em outro lugar |
 | `EVOLUTION_API_KEY` | **Não pergunte e deixe o campo de fora do config**: o setup gera sozinho uma chave aleatória de 48 caracteres. Explique que é a senha da API do WhatsApp local, que fica só na máquina dele. Chave vazia, curta ou de exemplo é recusada |
 | `EVOLUTION_INSTANCE` | Opcional. Padrão `bdr-instance` |
-| `TIMEZONE` | **Pergunte numa frase**: "Em que fuso horário você trabalha?". Padrão `America/Sao_Paulo`; Portugal: `Europe/Lisbon`; outros: nome IANA (ex.: `America/New_York`). Vai pro `.env` do dispatcher **e** do CRM. Define a janela de envio, os follow-ups, a agenda do Google e o modo automático |
-| `DEFAULT_COUNTRY` | **Pergunte numa frase**: "Os leads que você vai prospectar são do Brasil ou de outro país?". Padrão `BR`; `PT` para Portugal. É o código de 2 letras do país dos telefones que vêm **sem** `+` nos datasets; número com `+` vale em qualquer país |
+| `TIMEZONE` | **Não pergunte**: use o padrão e só pergunte ("Em que fuso horário você trabalha?") se o nicho ou a cidade da Etapa 2 forem fora do Brasil. Padrão `America/Sao_Paulo`; Portugal: `Europe/Lisbon`; outros: nome IANA (ex.: `America/New_York`). Vai pro `.env` do dispatcher **e** do CRM. Define a janela de envio, os follow-ups, a agenda do Google e o modo automático |
+| `DEFAULT_COUNTRY` | **Não pergunte**: use o padrão e só pergunte ("Os leads são do Brasil ou de outro país?") se o nicho ou a cidade da Etapa 2 forem fora do Brasil. Padrão `BR`; `PT` para Portugal. É o código de 2 letras do país dos telefones que vêm **sem** `+` nos datasets; número com `+` vale em qualquer país |
 
 Opcionais com padrão (só pergunte se ele quiser mudar): `WINDOW_START_HOUR` (10),
 `WINDOW_END_HOUR` (18), `DAILY_NEW_CAP` (10), `INTERVAL_MIN_SECONDS` (120),
@@ -311,24 +315,30 @@ Opcionais com padrão (só pergunte se ele quiser mudar): `WINDOW_START_HOUR` (1
 > WhatsApp conectado continua válido. Se ele personalizou a skill, a cópia está em
 > `.claude/skills/bdr-<nome>/`. Os arquivos `.bak-*` não sobem pro git.
 
-## Etapa 7 — Conexões
+## Etapa 7 — Conexões e primeiro resultado
 
-Guie **uma de cada vez**, confirmando cada uma antes da próxima:
+Guie **uma de cada vez**, confirmando cada uma antes da próxima. O fim desta etapa é o
+aluno **ver uma mensagem pronta, escrita pro lead dele, no CRM**.
 
 1. **WhatsApp.** `cd dispatcher && docker compose up -d`, espere uns 10 segundos,
    depois ele abre `http://localhost:8080/manager`, cria a instância (o nome é o
    `EVOLUTION_INSTANCE`) e escaneia o QR com o WhatsApp do número de prospecção
    (WhatsApp → Dispositivos vinculados → Vincular dispositivo). Use um número de
    prospecção, não o pessoal. Confirme com `npm run setup`.
-2. **Instagram.** `python scripts/enrich-instagram.py --login` (em B2B é opcional).
-   Alternativa sem instalar nada: pedir ao Claude Code pra enriquecer pelo navegador
-   dele (`docs/operacao-diaria.md`).
-3. **Google Calendar.** Opcional no modo manual, obrigatório se ele for ligar o modo
-   automático. Passo a passo em `docs/crm-calendar-setup.md`.
-4. **Primeiro lote.** Dataset JSON da Apify em `pipeline/` e
+2. **Primeiro lote.** Dataset JSON da Apify em `pipeline/` e
    `python scripts/build-pool.py pipeline/<arquivo>.json`.
-5. **Modo automático:** já explicado na Etapa 4. Lembre que vem desligado e que ele
-   mesmo liga depois, na aba Prospecção Fria. Não ligue por conta própria.
+3. **Ver funcionando.** Peça pra ele dizer "roda o pipeline" (se o Claude Code ainda não
+   reconhecer a skill, abra uma conversa nova na pasta do setup). Ele qualifica os leads,
+   escreve e **mostra as mensagens**; o aluno aprova **uma ou duas**. Depois suba o CRM:
+   `cd crm && npm start`, abra `http://localhost:3001` (a senha: `cd crm && npm run senha`)
+   e mostre o lead e a mensagem na aba **Prospecção Fria**.
+   **Não inicie o dispatcher nem envie nada sem ele pedir.** O envio é um passo dele,
+   dentro da janela de horário (veja "Como o aluno opera depois").
+
+> **Plano B se a Apify ainda não rodou:** mostre o CRM com dados fictícios,
+> `python scripts/seed-demo.py` e `cd crm && npm run start:demo` (só funciona se ainda
+> não houver lead real; `python scripts/seed-demo.py --limpar` desfaz). Roteiro em
+> `docs/demonstracao.md`.
 
 ## Etapa 8 — Teste final
 
@@ -349,6 +359,40 @@ WhatsApp está conectado.
   deixe claro o que fica pra ele fazer. **WhatsApp sem conexão não é opcional:** sem
   ele o kit não envia nada, então volte à Etapa 7, passo 1, antes de encerrar.
 - **Tudo `✓`:** feche com `✅ Setup ZX LAB concluído` e passe pra seção abaixo.
+
+---
+
+## Depois do onboard (etapa pós-instalação, não faz parte do onboard)
+
+Em **uma linha**, ao fechar a Etapa 8, diga ao aluno: "O modo automático, a qualificação,
+o áudio, o Instagram, o Google Calendar e o resto do briefing dá pra ligar depois: peça
+'o que falta configurar' e eu te guio." Quando ele pedir, conduza o que ele escolher:
+
+- **Modo automático** (o BDR continua a conversa e agenda a call sozinho). Vem desligado;
+  ele liga na aba **Prospecção Fria** do CRM. Precisa do Claude Code CLI instalado à
+  parte do app Desktop e do Google Calendar conectado. Antes de responder ele espera 9
+  segundos e lê as mensagens emendadas juntas. Detalhes em `docs/modo-automatico.md`,
+  exemplos em `docs/simulacoes-atendimento.md`.
+- **Qualificar antes de agendar** (só tem efeito dentro do modo automático). Pergunte:
+  "Quer que o BDR só marque call depois de saber o faturamento e se está falando com
+  quem decide?". Se sim, grave `"QUALIFY_BEFORE_BOOKING": true` e pergunte o mínimo:
+  "Abaixo de que faturamento não vale a call pra você?". Grave o texto como ele falou em
+  `QUALIFY_MIN_REVENUE` (ex.: `"1 milhão por ano"`); sem mínimo, deixe vazio. Não sugira
+  um valor. Aplique com "reinstale esse setup por cima" (seguro: o setup guarda `.bak-*`).
+- **Áudio dos leads.** Pergunte se quer transcrever os áudios no computador dele (uns
+  500 MB no primeiro uso). Se sim, `"TRANSCRIBE_AUDIO": true` (opcional `WHISPER_MODEL`:
+  `small` padrão, `medium` mais preciso e mais lento), reinstale por cima e rode
+  `python scripts/transcribe-audio.py --warmup --model small`. Detalhes em
+  `docs/transcricao-audio.md`.
+- **Instagram.** `python scripts/enrich-instagram.py --login` (no B2B é opcional).
+  Alternativa sem instalar nada: pedir ao Claude Code pra enriquecer pelo navegador
+  (`docs/operacao-diaria.md`).
+- **Google Calendar.** Passo a passo em `docs/crm-calendar-setup.md`. Obrigatório pro modo
+  automático.
+- **Completar o briefing (B2B).** O que ficou sem resposta aparece em **"Lacunas do
+  briefing"** na skill. Conduza o **Roteiro completo** da Etapa 3 e grave nas seções da
+  skill, como descrito em `docs/personalizando-skill.md`. Faça isso depois de uma
+  semana rodando, com o que o aluno já ouviu dos leads.
 
 ---
 

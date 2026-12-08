@@ -87,19 +87,19 @@ O Code abre com o quadro **ZX LAB · ZX Control 7 · Setup 17** e segue o roteir
 | Etapa | O que acontece |
 |---|---|
 | 1. Boas-vindas e pré-requisitos | Confirma que Node.js, Docker e Python estão instalados |
-| 2. Seu negócio | Pergunta se o kit é pra uma **agência de marketing** (setup validado) ou pra **outro negócio B2B**, e sua identidade (nome, nicho, posicionamento) |
-| 3. Briefing do nicho | Só B2B: você define oferta, segmentos-alvo, dores e decisor, e o ranking dos leads se adapta ao seu nicho |
-| 4. Recursos opcionais | Modo automático, qualificação antes de agendar e transcrição de áudio |
+| 2. Seu negócio | Pergunta se o kit é pra uma **agência de marketing** (setup validado) ou pra **outro negócio B2B**, e três perguntas sobre você (nome, nicho e uma frase do que você faz); o Code monta o posicionamento e você só confirma |
+| 3. Briefing do nicho | Só B2B, só o essencial: oferta, segmentos-alvo, decisor e uma dor. O ranking dos leads se adapta ao seu nicho; o resto você completa depois |
+| 4. Recursos opcionais | Pulada: modo automático, qualificação antes de agendar e transcrição de áudio ficam pra depois do onboard (seção "Depois do onboard" do `INSTALACAO-GUIADA.md`) |
 | 5. Contas e credenciais | ID e token da Apify; a chave da Evolution API é gerada pra você |
 | 6. Instalação | Gera todos os arquivos personalizados e instala as dependências |
-| 7. Conexões | Sobe a Evolution API, você escaneia o QR do WhatsApp em `http://localhost:8080/manager`, e login no Instagram (opcional em B2B), Google Calendar e primeiro lote |
+| 7. Conexões | Sobe a Evolution API, você escaneia o QR do WhatsApp em `http://localhost:8080/manager`, primeiro lote e a primeira mensagem aprovada no CRM. Instagram e Google Calendar ficam pra depois |
 | 8. Teste final | `node setup/smoke.mjs` confere se ficou tudo de pé |
 
-> Você só sai do Code para duas ações: escanear o QR do WhatsApp no painel da Evolution API (browser) e fazer login no Instagram no browser — ambas guiadas pelo Code.
+> Você só sai do Code para escanear o QR do WhatsApp no painel da Evolution API (browser), guiado pelo Code. O login do Instagram, se quiser, vem depois.
 
 Se a conversa cair no meio, diga "continuar a instalação": o Code confere o que já está pronto e retoma da etapa certa.
 
-**Tempo estimado (estimativa):** com Node.js, Docker e Python já instalados, de 45 a 90 minutos na primeira vez. A conversa das etapas 1 a 6 leva de 10 a 20 minutos na agência (no B2B soma o briefing, de 15 a 20 minutos) e a etapa 7 leva de 10 a 15 minutos. Se você ainda não tem nada instalado, reserve de 2 a 3 horas: o Docker Desktop no Windows inclui o WSL2 e pode pedir reinício.
+**Tempo estimado (estimativa):** com Node.js, Docker e Python já instalados, de 45 a 90 minutos na primeira vez. A conversa das etapas 1 a 6 leva uns 10 minutos na agência (no B2B soma o briefing essencial, de 5 a 8 minutos) e a etapa 7 leva de 10 a 15 minutos. Se você ainda não tem nada instalado, reserve de 2 a 3 horas: o Docker Desktop no Windows inclui o WSL2 e pode pedir reinício.
 
 ---
 
